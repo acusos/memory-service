@@ -1,12 +1,19 @@
 #!/usr/bin/env python3
-"""Sync Open WebUI messages to AMS."""
-import sqlite3, requests, json, time, logging
+"""Sync Open WebUI messages to AMS and push memories to OWUI."""
+import sqlite3
+import requests
+import json
+import time
+import logging
+import os
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 OWUI_DB = "/opt/ai/openwebui/webui.db"
 AMS_URL = "http://memory-api:8000/api"
+OWUI_URL = os.getenv("OWUI_URL", "http://open-webui:8080/api/v1")
+OWUI_TOKEN = os.getenv("OWUI_TOKEN", "")
 SYNC_INTERVAL = 15
 
 def get_new_messages(after_created=0):
@@ -55,6 +62,49 @@ def record(msg):
         logger.error(f"AMS error: {e}")
         return msg["created_at"]
 
+def push_memories_to_owui(user_id):
+    """Push extracted memories from AMS to Open WebUI memory system."""
+    try:
+        # Get memories from AMS
+        resp = requests.get(f"{AMS_URL}/context", params={"project": "memory-service"}, timeout=10)
+        if resp.status_code != 200:
+            return
+
+        context = resp.json()
+        memories = []
+        
+        for mem in context.get("relevant_memories", []):
+            if isinstance(mem, dict) and "text" in mem:
+                memories.append(mem["text"])
+        
+        for task in context.get("outstanding_tasks", []):
+            memories.append(f"[TASK] {task}")
+        
+        for note in context.get("architecture", []):
+            memories.append(f"[ARCH] {note}")
+        
+        for dec in context.get("known_decisions", []):
+            memories.append(f"[DECISION] {dec}")
+
+        # Push each memory to OWUI
+        headers = {}
+        if OWUI_TOKEN:
+            headers["Authorization"] = f"Bearer {OWUI_TOKEN}"
+
+        for mem_text in memories:
+            try:
+                form_data = {
+                    "content": mem_text,
+                    "user_id": str(user_id)
+                }
+                requests.post(f"{OWUI_URL}/memories/add", data=form_data, headers=headers, timeout=10)
+                logger.info(f"Pushed memory to OWUI: {mem_text[:80]}")
+            except Exception as e:
+                logger.error(f"Failed to push memory to OWUI: {e}")
+
+    except Exception as e:
+        logger.error(f"Memory sync error: {e}")
+
 if __name__ == "__main__":
     logger.info("Starting OWUI->AMS sync")
     last_time = 0
@@ -65,6 +115,10 @@ if __name__ == "__main__":
                 last_time = record(msg)
             if msgs:
                 logger.info(f"Synced {len(msgs)} msgs, last_time={last_time}")
+                # Push memories for each unique user
+                user_ids = set(msg.get("user_id", "unknown") for msg in msgs)
+                for uid in user_ids:
+                    push_memories_to_owui(uid)
         except Exception as e:
             logger.error(f"Loop error: {e}")
         time.sleep(SYNC_INTERVAL)
