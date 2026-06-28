@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
 from app.database.models import Conversation, Message
-from app.schemas.conversation import MessageCreate
+from app.database.schemas import MessageCreate
 
 def create_conversation(db: Session, message: MessageCreate):
     db_message = Message(

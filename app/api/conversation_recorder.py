@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException, Depends
 from app.database.session import get_db
-from app.schemas.conversation import ConversationCreate, Conversation, MessageCreate, Message
+from app.database.schemas import MessageCreate, Message, Conversation
 from app.services.conversation_recorder_service import create_conversation, get_conversation_history
 from sqlalchemy.orm import Session
 
