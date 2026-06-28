@@ -25,7 +25,7 @@ def test_record_message():
     response = client.post(
         "/api/record",
         json={
-            "conversation_id": 1,
+            "conversation_id": "1",  # Should be string, not int
             "role": "user",
             "content": "Hello!",
             "model": "llama.cpp",

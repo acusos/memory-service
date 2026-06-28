@@ -1,0 +1,6 @@
+68dc071 Fix LiteLLM port to 8080, improve robustness
+f80396b Add openai dependency to requirements
+c9174bc Fix circular imports, Pydantic v2 config, and tests
+35b4e88 Implement Phase 3: Qdrant Integration
+db4fd4b Implement Phase 2: Extraction Worker
+3d4b392 Implement Phase 1: Conversation Recorder

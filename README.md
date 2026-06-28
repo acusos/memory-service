@@ -1,20 +1,16 @@
-# AI Memory Service (AMS)
+# AI Memory Service
 
-## Overview
-AI Memory Service (AMS) is a production-ready microservice designed to provide persistent memory for Open WebUI and future AI agents.
+A service that remembers facts, preferences, and decisions across conversations with Open WebUI.
 
-## Directory Structure
-- app/: Contains the main application code.
-- tests/: Contains the unit and integration tests.
-- docker/: Contains the Dockerfile.
-- config/: Contains configuration files.
-- requirements.txt: Lists all the Python dependencies.
-- compose.yml: Defines the Docker Compose configuration.
+## Quick Start
 
-## Development
-To start the service locally, run:
-docker-compose up --build
+```bash
+# Start all services
+./start_services.sh
 
-## Testing
-To run the tests, execute:
-docker-compose exec web pytest
+# View logs
+docker compose logs -f
+
+# Stop all services
+docker compose down
+

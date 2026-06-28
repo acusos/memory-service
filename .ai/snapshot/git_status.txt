@@ -1,0 +1,63 @@
+On branch master
+Changes not staged for commit:
+  (use "git add/rm <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   README.md
+	modified:   app/__pycache__/main.cpython-312.pyc
+	modified:   app/main.py
+	modified:   app/workers/__pycache__/extraction_worker.cpython-312.pyc
+	modified:   app/workers/extraction_worker.py
+	deleted:    buildscripts/b.sh
+	deleted:    buildscripts/b10.sh
+	deleted:    buildscripts/b11.sh
+	deleted:    buildscripts/b12.sh
+	deleted:    buildscripts/b13.sh
+	deleted:    buildscripts/b14.sh
+	deleted:    buildscripts/b15.sh
+	deleted:    buildscripts/b16.sh
+	deleted:    buildscripts/b17.sh
+	deleted:    buildscripts/b2.sh
+	deleted:    buildscripts/b3.sh
+	deleted:    buildscripts/b4.sh
+	deleted:    buildscripts/b5.sh
+	deleted:    buildscripts/b6.sh
+	deleted:    buildscripts/b7.sh
+	deleted:    buildscripts/b8.sh
+	deleted:    buildscripts/b9.sh
+	modified:   compose.yml
+	modified:   docker/Dockerfile
+	modified:   logs/extract.log
+	modified:   logs/inject.log
+	modified:   scripts/inject_context.py
+	modified:   test.db
+	modified:   tests/test_conversation_recorder.py
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	.ai/
+	app/api/__pycache__/enrichment.cpython-312.pyc
+	app/api/enrichment.py
+	app/integration/__pycache__/
+	endsession.sh
+	openwebui_plugin/
+	start_services.sh
+	tests/__pycache__/test_api.cpython-312-pytest-9.1.1.pyc
+	tests/__pycache__/test_conversation_recorder.cpython-312-pytest-9.1.1.pyc
+	tests/__pycache__/test_conversation_recorder_service.cpython-312-pytest-9.1.1.pyc
+	tests/__pycache__/test_database.cpython-312-pytest-9.1.1.pyc
+	tests/__pycache__/test_extraction_worker.cpython-312-pytest-7.4.4.pyc
+	tests/__pycache__/test_extraction_worker.cpython-312-pytest-9.1.1.pyc
+	tests/__pycache__/test_integration.cpython-312-pytest-9.1.1.pyc
+	tests/__pycache__/test_openwebui_integration.cpython-312-pytest-9.1.1.pyc
+	tests/__pycache__/test_qdrant_service.cpython-312-pytest-9.1.1.pyc
+	tests/__pycache__/test_retrieval_service.cpython-312-pytest-9.1.1.pyc
+	tests/test_api.py
+	tests/test_conversation_recorder_service.py
+	tests/test_database.py
+	tests/test_extraction_worker.py
+	tests/test_integration.py
+	tests/test_openwebui_integration.py
+	tests/test_qdrant_service.py
+	tests/test_retrieval_service.py
+
+no changes added to commit (use "git add" and/or "git commit -a")

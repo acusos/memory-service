@@ -1,0 +1,53 @@
+.
+├── app
+│   ├── api
+│   │   ├── conversation_recorder.py
+│   │   ├── enrichment.py
+│   │   └── retrieval.py
+│   ├── database
+│   │   ├── models.py
+│   │   ├── schemas.py
+│   │   └── session.py
+│   ├── integration
+│   │   └── openwebui.py
+│   ├── main.py
+│   ├── models
+│   ├── schemas
+│   ├── services
+│   │   ├── conversation_recorder_service.py
+│   │   ├── qdrant_service.py
+│   │   └── retrieval_service.py
+│   └── workers
+│       └── extraction_worker.py
+├── compose.yml
+├── config
+├── docker
+│   └── Dockerfile
+├── endsession.sh
+├── integrateWithopenwebui.sh
+├── logs
+│   ├── extract.log
+│   ├── inject.log
+│   └── sync.log
+├── openwebui_plugin
+│   └── requirements.txt
+├── README.md
+├── requirements.txt
+├── scripts
+│   ├── extract_memories.py
+│   ├── inject_context.py
+│   └── owui_sync.py
+├── start_services.sh
+├── test.db
+└── tests
+    ├── test_api.py
+    ├── test_conversation_recorder.py
+    ├── test_conversation_recorder_service.py
+    ├── test_database.py
+    ├── test_extraction_worker.py
+    ├── test_integration.py
+    ├── test_openwebui_integration.py
+    ├── test_qdrant_service.py
+    └── test_retrieval_service.py
+
+15 directories, 36 files

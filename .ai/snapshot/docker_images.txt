@@ -1,0 +1,12 @@
+IMAGE                                          ID             DISK USAGE   CONTENT SIZE   EXTRA
+acusos/memory-agent:latest                     f07f39c71202        621MB          140MB        
+ghcr.io/open-webui/open-webui:main             7f1b0a1a50cf       6.73GB         1.72GB   U    
+ghcr.io/openhands/agent-canvas:1.0.0-rc.11     aa7610b83d9e       5.98GB         1.62GB   U    
+ghcr.io/openhands/agent-server:1.29.0-python   a7c8a52e5732       5.35GB         1.47GB        
+infra-agent-test:latest                        c2ede577692b        614MB          139MB        
+memory-agent:latest                            56f60cdabc57        629MB          141MB   U    
+memory-service-context-inject:latest           8e611a209e95       1.22GB          268MB   U    
+memory-service-extraction-worker:latest        24fe1bb1c05d       1.22GB          268MB   U    
+memory-service-memory-api:latest               840d953fb3e4       1.22GB          268MB   U    
+memory-service-owui-sync:latest                0c30b4343726       1.22GB          268MB   U    
+memory-service_web:latest                      993555a1faca        957MB          214MB        

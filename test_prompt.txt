@@ -1,0 +1,367 @@
+# SOFTWARE PROJECT CONTEXT
+
+Generated: 2026-06-28 20:54:41.040738
+
+===================================================
+CURRENT BRANCH
+===================================================
+master
+
+===================================================
+GIT STATUS
+===================================================
+README.md
+app/main.py
+app/workers/extraction_worker.py
+compose.yml
+docker/Dockerfile
+scripts/inject_context.py
+tests/test_conversation_recorder.py
+
+===================================================
+RECENT COMMITS
+===================================================
+68dc071 Fix LiteLLM port to 8080, improve robustness
+f80396b Add openai dependency to requirements
+c9174bc Fix circular imports, Pydantic v2 config, and tests
+35b4e88 Implement Phase 3: Qdrant Integration
+db4fd4b Implement Phase 2: Extraction Worker
+3d4b392 Implement Phase 1: Conversation Recorder
+
+===================================================
+CURRENT DIFF
+===================================================
+
+FILES CHANGED
+
+README.md
+app/main.py
+app/workers/extraction_worker.py
+compose.yml
+docker/Dockerfile
+scripts/inject_context.py
+tests/test_conversation_recorder.py
+
+SUMMARY
+
+README.md                           |  28 ++--
+ app/main.py                         |   2 +
+ app/workers/extraction_worker.py    |  35 ++++-
+ buildscripts/b.sh                   | 292 ------------------------------------
+ buildscripts/b10.sh                 |  24 ---
+ buildscripts/b11.sh                 |  18 ---
+ buildscripts/b12.sh                 |  48 ------
+ buildscripts/b13.sh                 |  30 ----
+ buildscripts/b14.sh                 |  24 ---
+ buildscripts/b15.sh                 |  24 ---
+ buildscripts/b16.sh                 |  48 ------
+ buildscripts/b17.sh                 |  48 ------
+ buildscripts/b2.sh                  |  78 ----------
+ buildscripts/b3.sh                  |  73 ---------
+ buildscripts/b4.sh                  |  38 -----
+ buildscripts/b5.sh                  |  28 ----
+ buildscripts/b6.sh                  |  14 --
+ buildscripts/b7.sh                  |  38 -----
+ buildscripts/b8.sh                  |  18 ---
+ buildscripts/b9.sh                  |  30 ----
+ compose.yml                         |  48 +++++-
+ docker/Dockerfile                   |   7 +-
+ scripts/inject_context.py           |  57 ++++---
+ tests/test_conversation_recorder.py |   2 +-
+ 24 files changed, 129 insertions(+), 923 deletions(-)
+
+
+===================================================
+IMPORTANT PROJECT FILES
+===================================================
+
+FILE: /opt/ai/projects/memory-service/README.md
+------------------------------------------------------------
+# AI Memory Service
+
+A service that remembers facts, preferences, and decisions across conversations with Open WebUI.
+
+## Quick Start
+
+```bash
+# Start all services
+./start_services.sh
+
+# View logs
+docker compose logs -f
+
+# Stop all services
+docker compose down
+
+
+
+FILE: /opt/ai/projects/memory-service/compose.yml
+------------------------------------------------------------
+services:
+  # Main API service
+  memory-api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8002:8000"
+    volumes:
+      - .:/app
+    environment:
+      - PYTHONPATH=/app
+      - LITELLM_URL=http://192.168.20.116:8080/v1
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    restart: unless-stopped
+
+  # Extraction worker - extracts memories from conversations
+  extraction-worker:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    volumes:
+      - .:/app
+    environment:
+      - PYTHONPATH=/app
+      - LITELLM_URL=http://192.168.20.116:8080/v1
+    command: python -m app.workers.extraction_worker
+    restart: unless-stopped
+
+  # Sync worker - syncs messages from Open WebUI to AMS
+  owui-sync:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    volumes:
+      - .:/app
+      - /opt/ai/openwebui:/opt/ai/openwebui
+    environment:
+      - PYTHONPATH=/app
+    command: python scripts/owui_sync.py
+    restart: unless-stopped
+
+  # Context injection worker - injects memories into Open WebUI
+  context-inject:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    volumes:
+      - .:/app
+      - /opt/ai/openwebui:/opt/ai/openwebui
+    environment:
+      - PYTHONPATH=/app
+    command: python scripts/inject_context.py
+    restart: unless-stopped
+
+
+FILE: /opt/ai/projects/memory-service/requirements.txt
+------------------------------------------------------------
+fastapi
+uvicorn
+sqlalchemy
+pydantic
+python-dotenv
+qdrant-client
+openai
+requests
+
+
+===================================================
+CHANGED SOURCE FILES
+===================================================
+
+FILE: /opt/ai/projects/memory-service/README.md
+------------------------------------------------------------
+# AI Memory Service
+
+A service that remembers facts, preferences, and decisions across conversations with Open WebUI.
+
+## Quick Start
+
+```bash
+# Start all services
+./start_services.sh
+
+# View logs
+docker compose logs -f
+
+# Stop all services
+docker compose down
+
+
+
+FILE: /opt/ai/projects/memory-service/app/main.py
+------------------------------------------------------------
+# /opt/ai/projects/memory-service/app/main.py
+
+Imports
+-------
+- app.api.conversation_recorder.router
+- app.api.enrichment.router
+- app.api.retrieval.router
+- app.database.session.engine
+- app.database.session.init_db
+- fastapi.FastAPI
+
+Functions
+---------
+- health()  [line 16]
+
+FILE: /opt/ai/projects/memory-service/app/workers/extraction_worker.py
+------------------------------------------------------------
+# /opt/ai/projects/memory-service/app/workers/extraction_worker.py
+
+Imports
+-------
+- app.database.models.Memory
+- app.database.models.Message
+- app.database.session.get_db
+- app.services.qdrant_service.get_qdrant_client
+- app.services.qdrant_service.store_memory
+- datetime.datetime
+- json
+- logging
+- os
+- requests
+- sqlalchemy.orm.Session
+- time
+
+Functions
+---------
+- extract_memories(messages, db)  [line 37]
+- get_unprocessed_messages(db, limit)  [line 114]
+- run_extraction_loop()  [line 117]
+
+FILE: /opt/ai/projects/memory-service/compose.yml
+------------------------------------------------------------
+services:
+  # Main API service
+  memory-api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8002:8000"
+    volumes:
+      - .:/app
+    environment:
+      - PYTHONPATH=/app
+      - LITELLM_URL=http://192.168.20.116:8080/v1
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    restart: unless-stopped
+
+  # Extraction worker - extracts memories from conversations
+  extraction-worker:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    volumes:
+      - .:/app
+    environment:
+      - PYTHONPATH=/app
+      - LITELLM_URL=http://192.168.20.116:8080/v1
+    command: python -m app.workers.extraction_worker
+    restart: unless-stopped
+
+  # Sync worker - syncs messages from Open WebUI to AMS
+  owui-sync:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    volumes:
+      - .:/app
+      - /opt/ai/openwebui:/opt/ai/openwebui
+    environment:
+      - PYTHONPATH=/app
+    command: python scripts/owui_sync.py
+    restart: unless-stopped
+
+  # Context injection worker - injects memories into Open WebUI
+  context-inject:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    volumes:
+      - .:/app
+      - /opt/ai/openwebui:/opt/ai/openwebui
+    environment:
+      - PYTHONPATH=/app
+    command: python scripts/inject_context.py
+    restart: unless-stopped
+
+
+FILE: /opt/ai/projects/memory-service/scripts/inject_context.py
+------------------------------------------------------------
+# /opt/ai/projects/memory-service/scripts/inject_context.py
+
+Description
+-----------
+Inject AMS context into Open WebUI conversations.
+
+Imports
+-------
+- datetime.datetime
+- json
+- logging
+- os
+- requests
+- sqlite3
+- time
+
+Functions
+---------
+- get_context_from_ams(question)  [line 18]
+- inject_into_chat(chat_id, user_id, context_text)  [line 46]
+- run_injection_loop()  [line 80]
+
+FILE: /opt/ai/projects/memory-service/tests/test_conversation_recorder.py
+------------------------------------------------------------
+# /opt/ai/projects/memory-service/tests/test_conversation_recorder.py
+
+Imports
+-------
+- app.database.models.Base
+- app.database.session.SessionLocal
+- app.database.session.engine
+- app.database.session.get_db
+- app.main.app
+- fastapi.testclient.TestClient
+
+Functions
+---------
+- override_get_db()  [line 10]
+- test_health()  [line 19]
+- test_record_message()  [line 24]
+- test_get_history()  [line 41]
+
+===================================================
+YOUR TASK
+===================================================
+
+Read all of the information above.
+
+Produce a concise project summary.
+
+Include:
+
+1. Overall architecture
+
+2. What this software does
+
+3. Current development progress
+
+4. Current task
+
+5. Outstanding bugs
+
+6. Important design decisions
+
+7. Files that matter
+
+8. What should be worked on next
+
+Do NOT redesign the project.
+
+Do NOT rename files.
+
+Keep the output under 3500 tokens.
+
