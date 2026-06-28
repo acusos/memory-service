@@ -12,7 +12,7 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 OWUI_DB = "/opt/ai/openwebui/webui.db"
-AMS_URL = os.getenv("AMS_URL", "http://127.0.0.1:8001/api")
+AMS_URL = os.getenv("AMS_URL", "http://memory-api:8000/api")
 INJECT_INTERVAL = 60
 
 def get_context_from_ams(question=""):

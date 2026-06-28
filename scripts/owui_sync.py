@@ -6,7 +6,7 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 OWUI_DB = "/opt/ai/openwebui/webui.db"
-AMS_URL = "http://127.0.0.1:8001/api"
+AMS_URL = "http://memory-api:8000/api"
 SYNC_INTERVAL = 15
 
 def get_new_messages(after_created=0):
