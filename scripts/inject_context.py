@@ -84,7 +84,7 @@ def run_injection_loop():
 
     while True:
         try:
-            context = get_context_from_ams()
+            context = get_context_from_ams("relevant memories")
 
             if context:
                 conn = sqlite3.connect(OWUI_DB)
