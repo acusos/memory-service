@@ -1,5 +1,5 @@
 from sqlalchemy.orm import Session
-from app.database.models import Conversation, Message
+from app.database.models import Message
 from app.database.schemas import MessageCreate
 
 def create_conversation(db: Session, message: MessageCreate):
@@ -17,5 +17,5 @@ def create_conversation(db: Session, message: MessageCreate):
     return db_message
 
 def get_conversation_history(db: Session):
-    conversations = db.query(Conversation).all()
-    return conversations
+    messages = db.query(Message).all()
+    return messages

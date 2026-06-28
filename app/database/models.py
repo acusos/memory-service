@@ -1,22 +1,14 @@
-from sqlalchemy import Column, Integer, String, ForeignKey, DateTime, JSON, Text
-from sqlalchemy.orm import relationship, declarative_base
+from sqlalchemy import Column, Integer, String, DateTime, JSON, Text
+from sqlalchemy.orm import declarative_base
 from datetime import datetime
 
 Base = declarative_base()
-
-class Conversation(Base):
-    __tablename__ = "conversations"
-
-    id = Column(Integer, primary_key=True, index=True)
-    session_id = Column(String, index=True)
-    timestamp = Column(DateTime, default=datetime.utcnow)
-    messages = relationship("Message", back_populates="conversation")
 
 class Message(Base):
     __tablename__ = "messages"
 
     id = Column(Integer, primary_key=True, index=True)
-    conversation_id = Column(Integer, ForeignKey("conversations.id"), index=True)
+    conversation_id = Column(String, index=True)
     role = Column(String, index=True)
     content = Column(Text)
     model = Column(String, index=True)
@@ -24,4 +16,13 @@ class Message(Base):
     metadata_ = Column(JSON)
     timestamp = Column(DateTime, default=datetime.utcnow)
 
-    conversation = relationship("Conversation", back_populates="messages")
+class Memory(Base):
+    __tablename__ = "memories"
+
+    id = Column(Integer, primary_key=True, index=True)
+    category = Column(String, index=True)
+    text = Column(Text, index=True)
+    confidence = Column(String)
+    source_ref = Column(String, index=True)
+    extracted_at = Column(DateTime, default=datetime.utcnow)
+    metadata_ = Column(JSON)

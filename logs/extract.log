@@ -1,0 +1,103 @@
+nohup: ignoring input
+INFO:__main__:Standalone extraction worker starting
+INFO:__main__:Extracted 5 memories
+INFO:__main__:Extracted 5 memories
+ERROR:__main__:Failed to parse extraction: ```json
+{
+  "facts": [
+    "Project 'memory-service' is located at /data/projects/memory-service/",
+    "The extraction worker attempts to connect to 192.168.20.116:8001 for the /v1/chat/completions endpoint"
+  ],
+  "preferences": [],
+  "projects": [
+    "memory-service"
+  ],
+  "tasks": [],
+  "architecture": [
+    "memory-service includes a standalone extraction worker"
+  ],
+  "decisions": [],
+  "issues": [
+    "Extraction worker in memory-service receives 'Connection refused' / 'Max retries exceeded' when connecting to 192.168.20.116:8001"
+  ]
+}
+```
+INFO:__main__:Extracted 5 memories
+INFO:__main__:Extracted 5 memories
+ERROR:__main__:Failed to parse extraction: ```json
+{
+  "facts": [
+    "User has a project at /data/projects/memory-service/",
+    "The project includes a standalone extraction worker",
+    "Log file is at /data/projects/memory-service/logs/extract.log",
+    "The extraction worker connects to 192.168.20.116:8001",
+    "The service calls the /v1/chat/completions API endpoint",
+    "The service is run with nohup for background execution"
+  ],
+  "preferences": [],
+  "projects": [
+    "memory-service"
+  ],
+  "tasks": [],
+  "architecture": [
+    "The memory-service has a standalone extraction worker component that communicates with an external API at 192.168.20.116:8001",
+    "The extraction worker makes requests to the /v1/chat/completions endpoint"
+  ],
+  "decisions": [],
+  "issues": [
+    "Extraction worker experienced a connection refused error to 192.168.20.116:8001",
+    "Extraction worker received 401 Unauthorized response from the API server at 192.168.20.116:8001"
+  ]
+}
+```
+INFO:__main__:Extracted 5 memories
+INFO:__main__:Extracted 2 memories
+ERROR:__main__:Failed to parse extraction: ```json
+{
+  "facts": [],
+  "preferences": [
+    "Never jump ahead when expecting an input",
+    "Ensure all answers are succinct and to the point"
+  ],
+  "projects": [],
+  "tasks": [],
+  "architecture": [],
+  "decisions": [],
+  "issues": []
+}
+```
+INFO:__main__:Extracted 1 memories
+ERROR:__main__:Failed to parse extraction: ```json
+{
+  "facts": [],
+  "preferences": ["Never jump ahead when expecting an input"],
+  "projects": [],
+  "tasks": [],
+  "architecture": [],
+  "decisions": [],
+  "issues": []
+}
+```
+ERROR:__main__:Failed to parse extraction: ```json
+{
+  "facts": [
+    "The user's name is currently unknown."
+  ],
+  "preferences": [
+    "Never jump ahead when expecting an input"
+  ],
+  "projects": [],
+  "tasks": [],
+  "architecture": [],
+  "decisions": [],
+  "issues": []
+}
+```
+on object at 0x7882cf32ff80>: Failed to establish a new connection: [Errno 111] Connection refused'))
+ERROR:__main__:Extraction error: HTTPConnectionPool(host='192.168.20.116', port=8001): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7882cf32ee70>: Failed to establish a new connection: [Errno 111] Connection refused'))
+ERROR:__main__:Extraction error: HTTPConnectionPool(host='192.168.20.116', port=8001): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7882cf32f380>: Failed to establish a new connection: [Errno 111] Connection refused'))
+ERROR:__main__:Extraction error: HTTPConnectionPool(host='192.168.20.116', port=8001): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7882cf36a0f0>: Failed to establish a new connection: [Errno 111] Connection refused'))
+ERROR:__main__:Extraction error: HTTPConnectionPool(host='192.168.20.116', port=8001): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7882cf32ec30>: Failed to establish a new connection: [Errno 111] Connection refused'))
+ERROR:__main__:Extraction error: HTTPConnectionPool(host='192.168.20.116', port=8001): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7882cf32f830>: Failed to establish a new connection: [Errno 111] Connection refused'))
+ERROR:__main__:Extraction error: HTTPConnectionPool(host='192.168.20.116', port=8001): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7882cf32f200>: Failed to establish a new connection: [Errno 111] Connection refused'))
+ERROR:__main__:Extraction error: HTTPConnectionPool(host='192.168.20.116', port=8001): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7882cf32f320>: Failed to establish a new connection: [Errno 111] Connection refused'))

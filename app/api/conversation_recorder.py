@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException, Depends
 from app.database.session import get_db
-from app.database.schemas import MessageCreate, Message, Conversation
+from app.database.schemas import MessageCreate, Message
 from app.services.conversation_recorder_service import create_conversation, get_conversation_history
 from sqlalchemy.orm import Session
 
@@ -11,7 +11,7 @@ def record_message(message: MessageCreate, db: Session = Depends(get_db)):
     db_message = create_conversation(db=db, message=message)
     return db_message
 
-@router.get("/history", response_model=list[Conversation])
+@router.get("/history", response_model=list[Message])
 def get_history(db: Session = Depends(get_db)):
     history = get_conversation_history(db=db)
     return history

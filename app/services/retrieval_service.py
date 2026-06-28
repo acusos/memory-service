@@ -2,13 +2,13 @@ import logging
 from datetime import datetime, timedelta
 from sqlalchemy.orm import Session
 from app.database.session import get_db
-from app.database.models import Message, Conversation
+from app.database.models import Message
 from app.services.qdrant_service import search_memories, get_qdrant_client
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-def get_context(conversation_id: int | None = None, project: str | None = None, question: str | None = None, db: Session | None = None) -> dict:
+def get_context(conversation_id: str | None = None, project: str | None = None, question: str | None = None, db: Session | None = None) -> dict:
     """Retrieve relevant context for a given query."""
     context = {
         "relevant_memories": [],
