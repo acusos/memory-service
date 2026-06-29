@@ -6,3 +6,5 @@ logs/
 
 *.db
 *.sqlite*
+.ai/
+compose.ymlPreRemove-*

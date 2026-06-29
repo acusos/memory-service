@@ -129,12 +129,17 @@ def extract_memories(messages: list[Message], db: Session):
                 logger.error(f"Failed to store memories in Qdrant: {e}")
 
             logger.info(f"Extracted {len(db_memories)} memories")
+
+            # Mark messages as processed
+            for m in messages:
+                m.processed = 1
+            db.commit()
         else:
             logger.error(f"LiteLLM error: {response.status_code} {response.text}")
     except Exception as e:
         logger.error(f"Extraction error: {e}")
 
-def get_unprocessed_messages(db: Session, limit: int = 5):
+def get_unprocessed_messages(db: Session, limit: int = 20):
     return db.query(Message).order_by(Message.id.desc()).limit(limit).all()
 
 def run_extraction_loop():
