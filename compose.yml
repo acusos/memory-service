@@ -40,30 +40,3 @@ services:
     command: python scripts/owui_sync.py
     restart: unless-stopped
 
-  # Context injection worker - injects memories into Open WebUI
-  context-inject:
-    build:
-      context: .
-      dockerfile: docker/Dockerfile
-    volumes:
-      - .:/app
-      - /opt/ai/openwebui:/opt/ai/openwebui
-    environment:
-      - PYTHONPATH=/app
-    command: python scripts/inject_context.py
-    restart: unless-stopped
-
-  # AMS Pipeline server for Open WebUI integration
-  ams-pipeline:
-    build:
-      context: .
-      dockerfile: docker/Dockerfile
-    volumes:
-      - .:/app
-    environment:
-      - PYTHONPATH=/app
-      - AMS_URL=http://memory-api:8000/api
-    ports:
-      - "8003:8003"
-    command: python -m pipeline.ams_pipeline
-    restart: unless-stopped
