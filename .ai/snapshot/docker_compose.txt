@@ -1,5 +1,0 @@
-NAME                                 IMAGE                              COMMAND                  SERVICE             CREATED          STATUS          PORTS
-memory-service-context-inject-1      memory-service-context-inject      "python scripts/inje…"   context-inject      24 minutes ago   Up 24 minutes   8000/tcp
-memory-service-extraction-worker-1   memory-service-extraction-worker   "python -m app.worke…"   extraction-worker   24 minutes ago   Up 24 minutes   8000/tcp
-memory-service-memory-api-1          memory-service-memory-api          "uvicorn app.main:ap…"   memory-api          24 minutes ago   Up 22 minutes   
-memory-service-owui-sync-1           memory-service-owui-sync           "python scripts/owui…"   owui-sync           24 minutes ago   Up 24 minutes   8000/tcp
