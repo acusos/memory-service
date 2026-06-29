@@ -1,0 +1,14 @@
+AMS (AI Memory Service) — System Overview
+
+Purpose: Records Open WebUI conversations, extracts memories via LLM, stores in Qdrant with embeddings, retrieves via semantic search, injects memories back into OWUI prompts.
+Stack: FastAPI (port 8002), Qdrant (192.168.20.116:6333, collection "memory", 768d), nomic-embed-text via Ollama (192.168.20.112:11434), LLM: Qwopus3.6-27B via LiteLLM (192.168.20.116:8080/v1).
+Services (3 active in compose):
+memory-api — REST API on 8002
+extraction-worker — extracts memories from conversations, runs every 600s
+owui-sync — reads OWUI SQLite DB directly, syncs messages to AMS
+Filter: Class Filter with async def inlet(self, body, __user__) — injects system message with up to 5 relevant memories. Parameter name is __user__, not user.
+Known user facts: Has a cat named Whiskers, a bird named Ralph, a rat named Harold.
+Repo: https://github.com/acusos/memory-service
+Install: git clone, docker compose up -d, ./scripts/install_owui_filter.sh, docker restart open-webui
+Limits: 10K chars per message, 8K chars extraction context, 5 messages per batch, 500 chars per message in extraction payload
+Key fixes applied: Class name Filter (not Function), param name __user__ (not user), strip_markdown_json extracts JSON from anywhere in LLM response
